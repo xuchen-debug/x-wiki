@@ -470,11 +470,28 @@ def _home(
     )
 
     ask_enabled = bool(ask_api)
-    ask_attr = "" if ask_enabled else " disabled"
-    ask_hint = (
-        "回答由模型根据库内笔记生成，不是文献结论；LC50、剂量等数字请回原文核对。"
+    mode_tabs = (
+        '<div class="mode-tabs" role="tablist">'
+        '<button class="tab active" data-tab="search" role="tab" aria-selected="true">搜索</button>'
+        '<button class="tab" data-tab="ask" role="tab" aria-selected="false">问一句</button>'
+        "</div>"
         if ask_enabled
-        else "问答需要在服务器上运行 xwiki serve（或部署带 API 的服务）。静态网站只有搜索。"
+        else ""
+    )
+    ask_section = (
+        """<section id="ask-panel" class="ask-panel" hidden>
+  <form id="ask-form">
+    <label for="ask-q">基于库内笔记回答，带出处</label>
+    <textarea id="ask-q" rows="2" placeholder="例如：玉米心叶期防治草地贪夜蛾，用什么药、什么时候打？"></textarea>
+    <div class="ask-actions">
+      <span class="hint">回答由模型根据库内笔记生成，不是文献结论；LC50、剂量等数字请回原文核对。</span>
+      <button type="submit" class="primary">提问</button>
+    </div>
+  </form>
+  <div id="ask-answer" class="ask-answer"></div>
+</section>"""
+        if ask_enabled
+        else ""
     )
 
     hero = f"""<main id="main" class="home">
@@ -488,26 +505,12 @@ def _home(
            placeholder="搜索笔记：草地贪夜蛾、抗性倍数、浸叶法…" aria-label="搜索笔记">
     <button id="search-btn" type="button">搜索</button>
   </div>
-  <div class="mode-tabs" role="tablist">
-    <button class="tab active" data-tab="search" role="tab" aria-selected="true">搜索</button>
-    <button class="tab" data-tab="ask" role="tab" aria-selected="false">问一句</button>
-  </div>
+  {mode_tabs}
   <p class="statline">{len(items)} 篇笔记 · {chunks} 个检索片段 · {esc(generated)} 更新</p>
 </section>
 
 <section id="results" class="results" hidden aria-live="polite"></section>
-
-<section id="ask-panel" class="ask-panel" hidden>
-  <form id="ask-form">
-    <label for="ask-q">基于库内笔记回答，带出处</label>
-    <textarea id="ask-q" rows="2" placeholder="例如：玉米心叶期防治草地贪夜蛾，用什么药、什么时候打？"{ask_attr}></textarea>
-    <div class="ask-actions">
-      <span class="hint">{esc(ask_hint)}</span>
-      <button type="submit" class="primary"{ask_attr}>提问</button>
-    </div>
-  </form>
-  <div id="ask-answer" class="ask-answer"></div>
-</section>
+{ask_section}
 """
 
     browse_html = f"""<section class="block" id="browse">

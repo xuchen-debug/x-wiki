@@ -179,6 +179,12 @@ class SiteTest(unittest.TestCase):
         self._built(ask_api="/api")
         html = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('"askApi": "/api"', html)
+        self.assertIn("问一句", html)
+
+    def test_static_has_no_ask_tab(self):
+        self._built()
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("问一句", html)
 
 
 class ServerTest(unittest.TestCase):
