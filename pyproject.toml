@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xwiki"
+version = "0.2.0"
+description = "个人科研知识库（Obsidian 阅读 + 命令行/对话提问）"
+requires-python = ">=3.9"
+dependencies = []          # 核心零依赖：只用 Python 标准库
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]       # 需要读 PDF 全文时再装
+
+[project.scripts]
+xwiki = "xwiki.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xwiki*"]
+
+[tool.setuptools.package-data]
+xwiki = ["webassets/*"]

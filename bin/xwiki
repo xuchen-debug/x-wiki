@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# 不安装也能从任意目录调用：export PATH="$HOME/x-wiki/bin:$PATH"
+set -e
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m xwiki --root "$ROOT" "$@"

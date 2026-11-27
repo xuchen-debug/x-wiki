@@ -1,0 +1,39 @@
+{
+  "vault": "vault",
+  "index_dir": "index",
+  "exclude": [
+    "_templates",
+    ".obsidian",
+    ".trash",
+    "node_modules",
+    "90-Attachments"
+  ],
+  "llm": {
+    "provider": "auto",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "api_key_env": "XWIKI_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 1800
+  },
+  "embed": {
+    "provider": "none",
+    "base_url": "http://localhost:11434",
+    "model": "bge-m3",
+    "api_key_env": "XWIKI_EMBED_API_KEY"
+  },
+  "retrieval": {
+    "top_k": 8,
+    "per_note": 2,
+    "candidate_k": 40,
+    "rrf_k": 60
+  },
+  "web": {
+    "title": "昆虫学知识库",
+    "description": "害虫防治与昆虫学笔记：可搜索、可追溯出处。",
+    "out_dir": "site",
+    "ask_token": "",
+    "ask_rate_limit": 30,
+    "cors": ""
+  }
+}

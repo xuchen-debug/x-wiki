@@ -1,0 +1,14 @@
+.env
+.git
+.gitignore
+site/
+index/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+vault/.obsidian/
+vault/.trash/
+docs/
+tests/
+.tmp-*

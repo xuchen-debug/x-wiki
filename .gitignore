@@ -1,0 +1,22 @@
+.env
+index/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+vault/.trash/
+site/
+.tmp-chrome/
+.tmp-*.png
+
+# 公开仓库：未发表数据与本地 Obsidian 配置不进 git
+vault/80-Experiments/
+vault/00-Inbox/
+.obsidian/
+
+# 本机部署密钥
+.ssh/
+.tools/
+.ghconfig/
