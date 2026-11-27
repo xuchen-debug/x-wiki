@@ -202,17 +202,23 @@ class App:
         return payload
 
 
-def _client_ip(handler: BaseHTTPRequestHandler) -> str:
-    forwarded = handler.headers.get("X-Forwarded-For", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+def _client_ip(handler: BaseHTTPRequestHandler, trust_proxy: bool = False) -> str:
+    """只有明确配置了反向代理时才信任 X-Forwarded-For。
+
+    直接暴露在公网时，任何人都能伪造这个头来绕过限流。
+    """
+    if trust_proxy:
+        forwarded = handler.headers.get("X-Forwarded-For", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
     return handler.client_address[0] if handler.client_address else ""
 
 
-def _make_handler(app: App, cors: str = ""):
+def _make_handler(app: App, cors: str = "", trust_proxy: bool = False):
     class Handler(BaseHTTPRequestHandler):
         server_version = "xwiki-site"
         protocol_version = "HTTP/1.1"
+        timeout = 30
 
         # ---------- 工具 ----------
         def _send(
@@ -336,7 +342,7 @@ def _make_handler(app: App, cors: str = ""):
                     self._error(401, "需要口令")
                     return
             try:
-                result = app.ask(question, _client_ip(self))
+                result = app.ask(question, _client_ip(self, trust_proxy))
                 self._json(200, result)
             except RateLimited as exc:
                 self._error(429, str(exc))
@@ -424,6 +430,7 @@ def serve(
     public: bool = False,
     watch: bool = False,
     cors: str = "",
+    trust_proxy: bool = False,
 ) -> int:
     out = Path(out_dir or (ctx.root / str(ctx.get("web.out_dir", "site")))).resolve()
     if public:
@@ -437,7 +444,7 @@ def serve(
     index_mod.build(ctx, quiet=True)
     site.build(ctx, out, ask_api="/api", public=public, quiet=True)
     app = App(ctx, out, token=token, rate_limit=rate_limit)
-    handler = _make_handler(app, cors=cors)
+    handler = _make_handler(app, cors=cors, trust_proxy=trust_proxy)
     try:
         httpd = ThreadingHTTPServer((host, port), handler)
     except OSError as exc:

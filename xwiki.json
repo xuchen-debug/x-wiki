@@ -34,6 +34,7 @@
     "out_dir": "site",
     "ask_token": "",
     "ask_rate_limit": 30,
-    "cors": ""
+    "cors": "",
+    "trust_proxy": false
   }
 }

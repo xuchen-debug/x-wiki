@@ -310,6 +310,7 @@ def cmd_serve(args, ctx: Ctx) -> int:
         public=args.public,
         watch=args.watch,
         cors=str(ctx.get("web.cors", "") or ""),
+        trust_proxy=bool(args.trust_proxy or ctx.get("web.trust_proxy", False)),
     )
 
 
@@ -570,6 +571,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--open", action="store_true", help="启动后打开浏览器")
     p.add_argument("--watch", action="store_true", help="笔记改动后自动重建")
     p.add_argument("--public", action="store_true", help="排除 80-Experiments/ 与 00-Inbox/")
+    p.add_argument("--trust-proxy", action="store_true", help="信任 X-Forwarded-For（仅在反向代理后面时开）")
     p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("doctor", parents=[common], help="环境自检")

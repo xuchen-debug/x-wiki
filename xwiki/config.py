@@ -32,6 +32,7 @@ DEFAULTS: Dict[str, Any] = {
         "ask_token": "",
         "ask_rate_limit": 30,
         "cors": "",
+        "trust_proxy": False,
     },
 }
 
